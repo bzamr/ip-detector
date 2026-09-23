@@ -13,7 +13,8 @@ const getGeo = (c: { req: { raw: Request } }): GeoData =>
 
 app.get("/", (c) => {
 	noStore(c);
-	return c.html(landingHTML(getGeo(c)));
+	const url = new URL(c.req.url);
+	return c.html(landingHTML(getGeo(c), url.origin));
 });
 
 app.get("/json", (c) => {

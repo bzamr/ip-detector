@@ -80,7 +80,7 @@ footer .a{color:#8ec07c}
 @media(max-width:480px){body{padding:2rem 1rem}.row{flex-direction:column;gap:.15rem}.v{text-align:left}}
 `;
 
-export function landingHTML(g: GeoData): string {
+export function landingHTML(g: GeoData, origin: string): string {
 	const cards = sections(g)
 		.map(
 			({ title, rows }) => `
@@ -115,8 +115,8 @@ export function landingHTML(g: GeoData): string {
 	</div>
 	<div class="grid">${cards}</div>
 	<footer>
-		<div><span class="p">$</span> <span class="c">curl</span> <span class="a">${esc(g.cfRay ? "https://ip-detector.example.com" : "/")}/json</span> <span class="p">— full detail as JSON</span></div>
-		<div><span class="p">$</span> <span class="c">curl</span> <span class="a">/headers</span> <span class="p">— raw headers &amp; request.cf</span></div>
+		<div><span class="p">$</span> <span class="c">curl</span> <span class="a">${esc(origin)}/json</span> <span class="p">— full detail as JSON</span></div>
+		<div><span class="p">$</span> <span class="c">curl</span> <span class="a">${esc(origin)}/headers</span> <span class="p">— raw headers &amp; request.cf</span></div>
 	</footer>
 </div>
 <script>
