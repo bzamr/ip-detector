@@ -5,6 +5,7 @@ import { extractGeo, type GeoData } from "./geo";
 import { Shell } from "./web/shell";
 import { DNS_TYPES, dohQuery, isValidName, reverseName } from "./dns/doh";
 import { enrichIp, isIp } from "./dns/enrich";
+import { byteStream, countRequestBody, parseByteCount } from "./speed/payload";
 
 const app = new Hono<{ Bindings: CloudflareBindings }>();
 
@@ -24,6 +25,11 @@ app.get("/", (c) => {
 app.get("/dns", (c) => {
 	noStore(c);
 	return c.html(<Shell title="ip-detector — DNS leak test" />);
+});
+
+app.get("/speed", (c) => {
+	noStore(c);
+	return c.html(<Shell title="ip-detector — speed test" />);
 });
 
 app.get("/json", (c) => {
@@ -73,6 +79,30 @@ app.get("/dns/api/ptr", async (c) => {
 		.map((r) => r.data)
 		.filter((d): d is string => typeof d === "string" && d.length > 0);
 	return c.json({ ip: ip || null, ptr: ptrs.length ? ptrs : null });
+});
+
+app.get("/speed/api/latency", (c) => {
+	noStore(c);
+	return c.json({ ok: true });
+});
+
+app.get("/speed/api/download", (c) => {
+	noStore(c);
+	const bytes = parseByteCount(c.req.query("bytes"));
+	if (bytes === null) return c.json({ error: "Invalid byte count" }, 400);
+	// Binary measurement payload, not JSON — still thin: a byte stream, no HTML.
+	return new Response(byteStream(bytes), {
+		headers: {
+			"Content-Type": "application/octet-stream",
+			"Content-Length": String(bytes),
+			"Cache-Control": "no-store",
+		},
+	});
+});
+
+app.post("/speed/api/upload", async (c) => {
+	noStore(c);
+	return c.json({ bytes: await countRequestBody(c.req.raw) });
 });
 
 app.notFound((c) => c.json({ error: "Not found" }, 404));

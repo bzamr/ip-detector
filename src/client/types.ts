@@ -96,3 +96,63 @@ export interface WebRtcResult {
 	localIps: string[];
 	mdns: number;
 }
+
+// ---- speed test ----
+
+/** Progress of the latency phase: probes done plus the running min-ping/jitter. */
+export interface LatencyProgress {
+	done: number;
+	total: number;
+	pingMs: number | null;
+	jitterMs: number | null;
+}
+
+export interface LatencyResult {
+	pingMs: number;
+	jitterMs: number;
+	samples: number;
+}
+
+/** Live readout during a throughput phase (EMA-smoothed instantaneous rate). */
+export interface ThroughputProgress {
+	mbps: number;
+	peakMbps: number;
+	doneMs: number;
+	totalMs: number;
+}
+
+export interface ThroughputResult {
+	mbps: number;
+	bytes: number;
+	seconds: number;
+}
+
+/** The four final figures of a completed speed test. */
+export interface SpeedSummary {
+	downMbps: number;
+	upMbps: number;
+	pingMs: number;
+	jitterMs: number;
+}
+
+export type SpeedPhase = "idle" | "latency" | "download" | "upload" | "done" | "error";
+
+export interface SpeedUseCase {
+	label: string;
+	ok: boolean;
+}
+
+export interface SpeedVerdict {
+	title: string;
+	detail: string;
+	destructive: boolean;
+}
+
+/** One saved run in the browser-local history. */
+export interface SpeedHistoryEntry {
+	ts: number;
+	downMbps: number;
+	upMbps: number;
+	pingMs: number;
+	jitterMs: number;
+}

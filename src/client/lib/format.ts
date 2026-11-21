@@ -29,3 +29,18 @@ export const TYPE_NAMES: Record<number, string> = {
 	43: "DS",
 	48: "DNSKEY",
 };
+
+/** Mbps/ms readout: 2 decimals below 10, 1 below 100, integer above. */
+export function fmtMbps(v: number | null | undefined): string {
+	if (v == null) return "—";
+	return v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2);
+}
+
+/** "just now" / "5m ago" / "3h ago" / ISO date, for the history table. */
+export function relativeTime(ts: number): string {
+	const d = Date.now() - ts;
+	if (d < 60_000) return "just now";
+	if (d < 3_600_000) return `${Math.floor(d / 60_000)}m ago`;
+	if (d < 86_400_000) return `${Math.floor(d / 3_600_000)}h ago`;
+	return new Date(ts).toISOString().slice(0, 10);
+}

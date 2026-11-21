@@ -73,9 +73,14 @@ export function LandingPage() {
 		<div className="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-12 max-[480px]:px-4 max-[480px]:py-8">
 			<header className="flex items-baseline justify-between gap-4">
 				<div className="text-[0.8rem] tracking-[0.18em] text-muted-foreground">ip-detector</div>
-				<Button variant="ghost" size="sm" render={<a href="/dns" />}>
-					DNS leak test →
-				</Button>
+				<div className="flex flex-wrap gap-2">
+					<Button variant="ghost" size="sm" render={<a href="/speed" />}>
+						Speed test →
+					</Button>
+					<Button variant="ghost" size="sm" render={<a href="/dns" />}>
+						DNS leak test →
+					</Button>
+				</div>
 			</header>
 
 			<h1 className="mb-2 text-2xl font-semibold">Your connection, inspected at the edge</h1>
