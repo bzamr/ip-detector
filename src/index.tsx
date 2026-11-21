@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { extractGeo, type GeoData } from "./geo";
-import { landingHTML } from "./landing";
+import { Landing } from "./web/landing";
 
 const app = new Hono<{ Bindings: CloudflareBindings }>();
 
@@ -13,8 +13,8 @@ const getGeo = (c: { req: { raw: Request } }): GeoData =>
 
 app.get("/", (c) => {
 	noStore(c);
-	const url = new URL(c.req.url);
-	return c.html(landingHTML(getGeo(c), url.origin));
+	const origin = new URL(c.req.url).origin;
+	return c.html(<Landing g={getGeo(c)} origin={origin} />);
 });
 
 app.get("/json", (c) => {

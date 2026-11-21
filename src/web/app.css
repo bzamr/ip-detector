@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/*
+ * Cyberdeck theme — phosphor-green terminal (design.md §Style 2).
+ * Every token in @theme is emitted as a CSS variable on :root; the
+ * Tailwind utilities (bg-signal, text-telemetry, shadow-glow-box, …)
+ * resolve against those variables.
+ */
+@theme {
+	/* colorhunt.co/palette/0f3040464858a56f63d99b7f */
+	--color-bg: #0f3040;
+	--color-fg: #d99b7f;
+	--color-signal: #a56f63;
+	--color-telemetry: #a6acc0;
+	--color-hot: #d99b7f;
+	--color-key: #8d94a8;
+	--color-dead: #5a6074;
+
+	--color-panel: rgba(165, 111, 99, 0.05);
+	--color-panel-hi: rgba(165, 111, 99, 0.07);
+	--color-panel-api: rgba(150, 158, 180, 0.07);
+
+	--color-wire: rgba(165, 111, 99, 0.2);
+	--color-frame: rgba(165, 111, 99, 0.28);
+	--color-frame-hi: rgba(165, 111, 99, 0.45);
+	--color-frame-max: rgba(165, 111, 99, 0.6);
+	--color-frame-api: rgba(150, 158, 180, 0.32);
+	--color-tap: rgba(165, 111, 99, 0.35);
+
+	--shadow-glow-box: 0 0 24px rgba(165, 111, 99, 0.15), inset 0 0 24px rgba(165, 111, 99, 0.06);
+	--shadow-glow-btn: 0 0 12px rgba(165, 111, 99, 0.35);
+	--text-shadow-glow-ip: 0 0 16px rgba(165, 111, 99, 0.5);
+
+	--font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+/* The two things utilities don't cover, consuming the same tokens. */
+@layer base {
+	::selection {
+		background: var(--color-signal);
+		color: var(--color-bg);
+	}
+	body {
+		-webkit-tap-highlight-color: var(--color-tap);
+	}
+}

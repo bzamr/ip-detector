@@ -8,7 +8,7 @@ Inspired by [ifconfig.me](https://ifconfig.me) and [ipinfo.io](https://ipinfo.io
 
 | Route | Description |
 |---|---|
-| `GET /` | [Gruvbox](https://github.com/morhetz/gruvbox)-dark landing page: your IP, location, network, connection and client details |
+| `GET /` | Cyberdeck landing page (phosphor-green terminal theme): your IP, location, network, connection and client details |
 | `GET /json` | All of the above as JSON |
 | `GET /headers` | Raw request headers + the full `request.cf` object |
 
@@ -61,7 +61,11 @@ bun install
 bun run dev
 ```
 
-All responses are per-client and marked `Cache-Control: no-store`.
+Dev runs on [Vite](https://vite.dev) with the [Cloudflare Workers Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/) — one process serves the Worker (via workerd) and compiles Tailwind on the fly. `bun run build` produces the standard build output (`dist/worker/`), `bun run deploy` builds then runs `wrangler deploy`. All responses are per-client and marked `Cache-Control: no-store`.
+
+## Styling
+
+[Tailwind CSS v4](https://tailwindcss.com) via the [`@tailwindcss/vite`](https://tailwindcss.com/docs/installation/using-vite) plugin — design tokens declared in [`src/web/app.css`](src/web/app.css) through `@theme` (each token, e.g. `--color-signal`, `--color-telemetry`, `--shadow-glow-box`, is emitted as a CSS variable on `:root`) and consumed by the utilities in [`src/web/landing.tsx`](src/web/landing.tsx). The compiled CSS is imported with Vite's `?inline` query and inlined into the HTML response (no external assets). The full palette reference lives in [design.md](design.md).
 
 ## Deploy
 
