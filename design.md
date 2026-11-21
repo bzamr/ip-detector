@@ -5,10 +5,14 @@ self-consistent look — applying one is a `css`-string swap in
 [`src/web/styles.ts`](src/web/styles.ts) plus optional structural tweaks in
 [`src/web/landing.tsx`](src/web/landing.tsx).
 
-**Status:** Style 2 — **Cyberdeck** — was chosen and is now live, implemented as Hono JSX
-components rendered server-side by `src/index.tsx`. The static preview files that
-documented the other styles were removed once the theme shipped; this document is the
-palette reference if you ever want to switch.
+**Status:** Style 2 — **Cyberdeck** — was chosen and shipped as the first
+implementation (Hono JSX + custom Tailwind tokens). It has since been superseded
+by a **shadcn/ui redesign using the `Lyra` style preset** (boxy, mono-first,
+square corners) **recolored to the Cyberdeck palette** — see
+`src/web/app.css` (`.dark` token block) and the README's Architecture section.
+The React client lives in `src/client/`; the legacy server-rendered pages this
+document refers to no longer exist. The document below remains as palette
+history and token-model reference.
 
 ---
 

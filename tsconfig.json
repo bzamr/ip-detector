@@ -9,10 +9,15 @@
       "ESNext"
     ],
     "jsx": "react-jsx",
-    "jsxImportSource": "hono/jsx",
+    "jsxImportSource": "react",
+    "paths": {
+      "@/*": ["./src/client/*"]
+    },
     "types": [
         "./worker-configuration.d.ts",
-        "node"
+        "node",
+        "vite/client"
     ]
   },
+  "exclude": ["src/client", "dist"]
 }
