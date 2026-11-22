@@ -11,6 +11,9 @@
 		"enabled": true
 	},
 	"upload_source_maps": true,
+	"vars": {
+		"UPSTREAM_DOH_URL": "https://cloudflare-dns.com/dns-query"
+	},
 	"assets": {
 		"binding": "ASSETS"
 	}

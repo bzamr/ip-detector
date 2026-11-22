@@ -80,6 +80,32 @@ curl https://<your-worker-domain>/json
 }
 ```
 
+## Personal DoH resolver
+
+`/dns-query` is a private RFC 8484 (DoH) endpoint that relays DNS wire messages to a configurable upstream — use it as the secure-DNS resolver on your own devices. It also serves HTTP/3 automatically (Cloudflare edge), i.e. DoH over QUIC transport; DoQ/DoT proper are not possible on Workers (no non-HTTP ingress).
+
+Setup:
+
+```sh
+wrangler secret put DOH_TOKEN          # generate one, e.g. `openssl rand -hex 24`
+wrangler deploy
+```
+
+- Auth is mandatory: without `DOH_TOKEN` configured the endpoint denies everything (403); with it, queries must send `Authorization: Bearer <token>` or `?token=<token>` (handy for device DoH templates). Tokens are compared timing-safely.
+- The upstream defaults to Cloudflare 1.1.1.1 and is changeable via the `UPSTREAM_DOH_URL` var in `wrangler.jsonc` — point it at an AdGuard/NextDNS DoH URL for a personal *filtered* resolver.
+- Responses carry TTL-based `Cache-Control` (RFC 8484 §5.1); the relay itself is stateless.
+- Local dev: put `DOH_TOKEN=…` in `.dev.vars`.
+
+Client usage:
+
+```sh
+curl -sS -H "Authorization: Bearer $DOH_TOKEN" \
+  -H "accept: application/dns-message" \
+  "https://<your-worker-domain>/dns-query?dns=q80BAAABAAAAAAAAB2V4YW1wbGUDY29tAAABAAE"
+```
+
+Device config URL: `https://<your-worker-domain>/dns-query` (iOS/macOS profile, Firefox, Windows 11 — add the token as a query param where a header isn't possible).
+
 ## Develop
 
 ```sh

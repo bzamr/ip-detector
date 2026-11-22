@@ -16,7 +16,7 @@ Styling is Tailwind v4 with shadcn CSS variables — the **Lyra** style preset
 
 | Path | Role |
 |---|---|
-| `src/index.tsx` | Hono app: all routes. Pages serve `<Shell>`, everything else is JSON. `noStore` on all data responses. |
+| `src/index.tsx` | Hono app: all routes. Pages serve `<Shell>`, everything else is JSON (plus the RFC 8484 wire relay at `/dns-query`). `noStore` on data responses. |
 | `src/web/shell.tsx` | The **only** server-side JSX. Inlines compiled CSS, sets `class="dark"`, loads the client bundle. |
 | `src/geo.ts` | `request.cf` extraction; its `GeoData` shape is the `/json` payload. |
 | `src/<feature>/` | Server-side feature modules (e.g. `src/dns/doh.ts` — DoH JSON proxy; `src/dns/enrich.ts` — ip-api enrichment). |
@@ -34,9 +34,12 @@ Styling is Tailwind v4 with shadcn CSS variables — the **Lyra** style preset
 1. **Two JSX runtimes.** Default is React (`jsxImportSource: react` in `tsconfig.json`).
    Worker-side JSX files MUST start with `/** @jsxImportSource hono/jsx */`. Never mix.
 2. **The worker stays thin**: JSON in/out. No server-side rendering beyond `Shell`, no
-   HTML strings, no templates.
+   HTML strings, no templates. (One sanctioned exception: the personal DoH relay at
+   `/dns-query` speaks RFC 8484 `application/dns-message` wire format — still a pure
+   passthrough, no HTML.)
 3. **Every data endpoint** sets `Cache-Control: no-store` (use the `noStore` helper in
-   `src/index.tsx`).
+   `src/index.tsx`) — except the DoH relay, which must emit TTL-based `Cache-Control`
+   per RFC 8484 §5.1.
 4. **shadcn components come from the registry** (`npx shadcn add <name> -y`), never
    hand-written. Never edit files in `components/ui/`.
 5. **Styling** uses the shadcn token utilities (`bg-background`, `text-foreground`,
