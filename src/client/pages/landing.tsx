@@ -10,6 +10,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
+import { IpMapCard } from "@/components/ip-map";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CopyButton } from "@/components/copy-button";
 import { CurlFooter } from "@/components/curl-footer";
@@ -20,6 +21,16 @@ import { flag } from "@/lib/format";
 export function LandingPage() {
 	const { loading, error, geo } = useGeo();
 	const origin = location.origin;
+
+	const latitude = geo ? Number.parseFloat(geo.geo.latitude ?? "") : Number.NaN;
+	const longitude = geo ? Number.parseFloat(geo.geo.longitude ?? "") : Number.NaN;
+	const hasCoords = Number.isFinite(latitude) && Number.isFinite(longitude);
+	const countryLabel = geo?.geo.country
+		? `${geo.geo.country} ${flag(geo.geo.country)}`
+		: null;
+	const mapLabel =
+		[geo?.geo.city, countryLabel].filter(Boolean).join(", ") ||
+		`${latitude.toFixed(4)}, ${longitude.toFixed(4)}`;
 
 	const sections: Array<{ title: string; rows: Array<[string, string | null]> }> = geo
 		? [
@@ -107,6 +118,18 @@ export function LandingPage() {
 					</Button>
 				</CardContent>
 			</Card>
+
+			{loading ? (
+				<Card size="sm">
+					<CardContent>
+						<Skeleton className="h-72 w-full" />
+					</CardContent>
+				</Card>
+			) : (
+				hasCoords && (
+					<IpMapCard latitude={latitude} longitude={longitude} label={mapLabel} />
+				)
+			)}
 
 			<div className="grid grid-cols-[repeat(auto-fit,minmax(17rem,1fr))] gap-4">
 				{loading &&

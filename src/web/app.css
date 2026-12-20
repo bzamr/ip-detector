@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/jetbrains-mono";
+@import "maplibre-gl/dist/maplibre-gl.css";
 /*
  ---break---
  */
@@ -127,6 +128,36 @@
 	--sidebar-accent-foreground: #d99b7f;
 	--sidebar-border: rgba(165, 111, 99, 0.28);
 	--sidebar-ring: #a56f63;
+
+	/*
+	 * Basemap palette for `src/client/lib/map-style.ts`. Kept as plain
+	 * hex/rgba (MapLibre's color parser has no `color-mix`), and read at
+	 * runtime so the map follows the tokens above. Tinted values are the
+	 * `--primary` / `--muted-foreground` / `--chart-3` / `--foreground`
+	 * colors at partial opacity.
+	 */
+	--map-land: var(--background);
+	--map-park: rgba(141, 148, 168, 0.10);
+	--map-residential: rgba(165, 111, 99, 0.05);
+	--map-water: #0a2431;
+	--map-waterway: #1d4c60;
+	--map-path: rgba(166, 172, 192, 0.12);
+	--map-road-case: rgba(6, 26, 36, 0.85);
+	--map-road-minor: rgba(141, 148, 168, 0.20);
+	--map-road-secondary: rgba(141, 148, 168, 0.32);
+	--map-road-primary: rgba(165, 111, 99, 0.42);
+	--map-road-major: rgba(217, 155, 127, 0.48);
+	--map-rail: rgba(141, 148, 168, 0.22);
+	--map-building: rgba(165, 111, 99, 0.10);
+	--map-building-outline: rgba(165, 111, 99, 0.22);
+	--map-boundary-minor: rgba(141, 148, 168, 0.14);
+	--map-boundary: rgba(141, 148, 168, 0.30);
+	--map-boundary-strong: rgba(166, 172, 192, 0.45);
+	--map-text: var(--foreground);
+	--map-text-muted: var(--chart-3);
+	--map-text-dim: var(--muted-foreground);
+	--map-halo: #0a2330;
+	--map-icon: var(--foreground);
 }
 /*
  ---break---
@@ -145,5 +176,23 @@
 	}
 	html {
 		@apply font-mono;
+	}
+	.maplibregl-popup-content {
+		@apply bg-transparent! shadow-none! p-0! rounded-none!;
+	}
+	.maplibregl-popup-tip {
+		@apply hidden!;
+	}
+	.maplibregl-ctrl-attrib {
+		@apply bg-background! text-muted-foreground! border-border! rounded-md! border! shadow-sm!;
+	}
+	.maplibregl-ctrl-attrib a {
+		@apply text-muted-foreground!;
+	}
+	.maplibregl-ctrl-attrib a:hover {
+		@apply text-foreground!;
+	}
+	.maplibregl-ctrl-attrib-button {
+		@apply bg-transparent! dark:invert;
 	}
 }
